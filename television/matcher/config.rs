@@ -1,3 +1,4 @@
+use nucleo::pattern::CaseMatching;
 // Re-export nucleo types for custom sorting
 pub use nucleo::{Item, Match, SortFn, SortStrategy};
 
@@ -17,6 +18,7 @@ pub struct Config {
     pub prefer_prefix: bool,
     /// The number of threads to use for matching.
     pub n_threads: Option<usize>,
+    pub case_matching: CaseMatching,
 }
 
 impl Default for Config {
@@ -29,6 +31,7 @@ impl Default for Config {
                     .unwrap_or(4)
                     .min(8),
             ),
+            case_matching: CaseMatching::Smart,
         }
     }
 }

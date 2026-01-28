@@ -12,6 +12,7 @@ use crate::{
     },
     utils::command::shell_command,
 };
+use nucleo::pattern::CaseMatching;
 use rustc_hash::{FxBuildHasher, FxHashSet};
 use std::cmp::Ordering;
 use std::collections::HashSet;
@@ -189,6 +190,15 @@ impl<P: EntryProcessor> Channel<P> {
         } else {
             self.selected_entries.insert(entry.clone());
         }
+    }
+
+    pub fn switch_case_matching(&mut self) {
+        self.matcher.case_matching = match self.matcher.case_matching {
+            CaseMatching::Smart => CaseMatching::Respect,
+            CaseMatching::Respect => CaseMatching::Ignore,
+            CaseMatching::Ignore => CaseMatching::Smart,
+            _ => CaseMatching::Smart,
+        };
     }
 
     pub fn result_count(&self) -> u32 {
@@ -488,6 +498,7 @@ impl ChannelKind {
         results(num_entries: u32, offset: u32) -> Vec<Entry>,
         get_result(index: u32) -> Option<Entry>,
         toggle_selection(entry: &Entry) -> (),
+        switch_case_matching() -> (),
         cycle_sources() -> (),
     );
 

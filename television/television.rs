@@ -1112,6 +1112,9 @@ impl Television {
                         !self.merged_config.status_bar_hidden;
                 }
             }
+            Action::SwitchCaseMatching => {
+                self.channel.switch_case_matching();
+            }
             Action::ToggleOrientation => match self.merged_config.layout {
                 Orientation::Portrait => {
                     self.merged_config.layout = Orientation::Landscape;

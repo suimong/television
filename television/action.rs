@@ -119,6 +119,8 @@ pub enum Action {
     /// Handle mouse click event at specific coordinates
     #[serde(skip)]
     MouseClickAt(u16, u16),
+    /// Switch case matching behavior
+    SwitchCaseMatching,
     /// Execute an external action
     #[serde(untagged)]
     ExternalAction(String),
@@ -382,6 +384,9 @@ impl Action {
             // Mouse actions
             Action::SelectEntryAtPosition(_, _) => "Select at position",
             Action::MouseClickAt(_, _) => "Mouse click",
+
+            // Case matching actions
+            Action::SwitchCaseMatching => "Switch case matching behavior",
 
             // External actions
             Action::ExternalAction(a) => a,

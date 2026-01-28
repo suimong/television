@@ -104,6 +104,8 @@ fn is_action_relevant_for_mode(action: &Action, mode: Mode) -> bool {
                 | Action::ToggleOrientation
                 // Application actions - global
                 | Action::Quit
+                // Matching actions
+                | Action::SwitchCaseMatching
                 // External actions
                 | Action::ExternalAction(_) => true,
 

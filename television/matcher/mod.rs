@@ -1,4 +1,5 @@
 use injector::Injector;
+use nucleo::pattern::CaseMatching;
 use std::sync::Arc;
 
 pub mod config;
@@ -53,6 +54,9 @@ where
     /// A pre-allocated buffer used to collect match indices when fetching the results
     /// from the matcher. This avoids having to re-allocate on each pass.
     col_indices_buffer: Vec<u32>,
+
+    /// The current `CaseMatching` option
+    pub case_matching: CaseMatching,
 }
 
 impl<I> Matcher<I>
@@ -78,6 +82,7 @@ where
             status: Status::default(),
             last_pattern: String::new(),
             col_indices_buffer: Vec::with_capacity(128), // Pre-allocate for performance
+            case_matching: config.case_matching,
         }
     }
 
@@ -121,7 +126,7 @@ where
             self.inner.pattern.reparse(
                 0,
                 pattern,
-                nucleo::pattern::CaseMatching::Smart,
+                self.case_matching,
                 nucleo::pattern::Normalization::Smart,
                 pattern.starts_with(&self.last_pattern),
             );

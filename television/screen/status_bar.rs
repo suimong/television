@@ -159,6 +159,17 @@ pub fn draw_status_bar(f: &mut Frame<'_>, area: Rect, ctx: &Ctx) {
         }
     }
 
+    // Add case matching hint (Chanel mode only)
+    if ctx.tv_state.mode == Mode::Channel {
+        let key = &ctx
+            .config
+            .input_map
+            .get_key_for_action(&Action::SwitchCaseMatching);
+        if let Some(k) = key {
+            add_hint("CaseMatching", &k.to_string());
+        }
+    }
+
     // Add keybinding help hint (available in both modes)
     let key = &ctx.config.input_map.get_key_for_action(&Action::ToggleHelp);
     if let Some(k) = key {
